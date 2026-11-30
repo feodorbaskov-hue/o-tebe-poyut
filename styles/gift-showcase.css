@@ -26,3 +26,32 @@
 .gift-v4-open{margin-top:24px;color:#b9ff79;font-size:13px;font-weight:800}
 @media(max-width:760px){.gift-v4-layout{grid-template-columns:1fr;gap:20px}.gift-v4-card{min-height:360px}.gift-v4-envelope{transform:scale(.82) rotate(-5deg);margin:0 0 20px}.gift-v4-copy h2{font-size:clamp(32px,9vw,44px)}.gift-v4-copy>p{font-size:16px}.gift-v4-action{width:100%}.gift-v4-features{margin:22px 0}}
 @media(prefers-reduced-motion:reduce){.gift-v4-card,.gift-v4-action{transition:none!important}}
+
+
+/* Elevated composition: photo + layered paper invitation */
+.gift-elevated-layout{align-items:center;gap:clamp(24px,4vw,70px)}
+.gift-elevated-layout .gift-v4-copy h2{max-width:600px}
+.gift-elevated-benefits{display:grid;gap:12px;margin:26px 0}
+.gift-elevated-benefits>div{display:flex;align-items:center;gap:13px;color:#f5f2fa}
+.gift-elevated-benefits span{width:36px;height:36px;flex:none;border:1px solid #baff7657;background:#baff7612;color:#baff76;border-radius:12px;display:grid;place-items:center;font-size:20px}
+.gift-elevated-benefits strong{font-size:15px;line-height:1.4;font-weight:650}
+.gift-elevated-preview{position:relative;display:block;min-width:0;min-height:510px;overflow:hidden;border:1px solid #ffffff36;border-radius:30px;background:linear-gradient(155deg,#2c2342,#121a2d);box-shadow:0 30px 80px #04040f9a;isolation:isolate;transition:transform .3s ease,box-shadow .3s ease}
+.gift-elevated-preview:hover{transform:translateY(-4px);box-shadow:0 38px 90px #04040fba}
+.gift-preview-photo{position:absolute;inset:0 0 25%;overflow:hidden}
+.gift-preview-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:55% 40%}
+.gift-preview-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#12132612 15%,#17132820 58%,#171328e9 98%)}
+.gift-preview-lights{position:absolute;inset:-70px;background:radial-gradient(ellipse at 30% 20%,#7456b57a,transparent 70%);z-index:-1}
+.gift-preview-paper{position:absolute;z-index:2;right:5%;top:36%;width:min(49%,225px);min-height:195px;padding:20px 13px;transform:rotate(8deg);border:1px solid #fff7e6a8;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(132deg,#fff8e9,#e6ceb1);box-shadow:0 19px 30px #120f1880,5px 6px 0 #b99b78,inset 0 2px 2px #fff;transition:transform .3s ease}
+.gift-elevated-preview:hover .gift-preview-paper{transform:rotate(4deg) translateY(-6px)}
+.gift-preview-paper::after{content:'';position:absolute;inset:7px;border:1px solid #c7ac865e;border-radius:5px;pointer-events:none}
+.gift-preview-mark{color:#937457;letter-spacing:.12em;font-size:8px;font-weight:800}
+.gift-preview-seal{display:grid;place-items:center;width:34px;height:34px;margin:13px 0;border-radius:50%;font-size:21px;color:#f8e2c3;background:radial-gradient(circle at 35% 25%,#8c6655,#533b33);box-shadow:0 5px 10px #60452e70}
+.gift-preview-paper strong{font:italic clamp(20px,2.4vw,31px)/1.1 Georgia,serif;color:#503b32}
+.gift-preview-paper small{font-size:10px;color:#937457;margin-top:12px}
+.gift-preview-caption{position:absolute;bottom:0;left:0;right:0;z-index:3;display:grid;gap:7px;padding:24px 25px 27px;background:linear-gradient(180deg,#1b1b3000,#19152feb 22%,#16152b)}
+.gift-preview-caption>span:first-child{color:#baff76;letter-spacing:.13em;font-weight:800;font-size:10px}
+.gift-preview-caption strong{color:#fff;font-size:20px;line-height:1.2}
+.gift-preview-link{font-weight:750;color:#c5ff8b;font-size:13px;margin-top:3px}
+@media(max-width:760px){.gift-elevated-preview{min-height:465px}.gift-preview-paper{top:32%;min-height:178px}.gift-preview-caption{padding:24px 20px}}
+@media(max-width:430px){.gift-elevated-preview{min-height:440px}.gift-preview-paper{width:52%;right:5%;top:32%}.gift-preview-paper strong{font-size:23px}.gift-preview-caption strong{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.gift-elevated-preview,.gift-preview-paper{transition:none!important}}

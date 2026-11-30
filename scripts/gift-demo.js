@@ -20,11 +20,16 @@
     seek.value = song.duration ? String(song.currentTime / song.duration * 100) : '0';
   };
   openButton.addEventListener('click', () => {
-    intro.hidden = true;
-    revealed.hidden = false;
-    revealed.classList.add('appear');
-    revealed.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
-    song.load();
+    openButton.disabled = true;
+    intro.classList.add('is-opening');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.setTimeout(() => {
+      intro.hidden = true;
+      revealed.hidden = false;
+      revealed.classList.add('appear');
+      revealed.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
+      song.load();
+    }, reduced ? 0 : 850);
   });
   playButton.addEventListener('click', async () => {
     if (!song.paused) { song.pause(); return; }
