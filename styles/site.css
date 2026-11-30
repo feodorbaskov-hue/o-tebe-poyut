@@ -2832,3 +2832,17 @@ body{padding-bottom:0}
 .opening p{max-width:50ch}.opening-action{grid-column:1}.single{grid-column:2;grid-row:1/3;display:grid;justify-items:center;text-align:center;border-radius:28px;padding:2rem;background:radial-gradient(at top,#4f426c,#181525 75%);border:1px solid #655578}.single img{width:min(60%,220px);aspect-ratio:1;object-fit:contain}.single h2,.author h2{font-size:clamp(1.4rem,3vw,2.4rem)}.single audio,.letter audio,.author audio{max-width:100%}
 .more,.preferences{margin-block:1.4rem}.more summary,.preferences summary,.letter summary{cursor:pointer;padding:14px 0;font-weight:700}.letter{max-width:620px;margin:2rem auto;background:#fff1dc;color:#472e30;border-radius:22px;padding:clamp(24px,5vw,64px);text-align:center}.letter h3{font:italic clamp(2rem,6vw,4rem) Georgia,serif;margin:.5em 0}.author{padding-block:2rem}.order-wrap{max-width:800px}.order-wrap .paper{padding:clamp(16px,4vw,40px)}.order-wrap .grid2{display:grid}.order-wrap details:not([open])>.grid2{display:none}.order-wrap #selected-example{color:inherit;font-weight:bold}.more .demo-grid{margin-top:16px}
 @media(max-width:760px){.opening{grid-template-columns:1fr;gap:1rem}.single{grid-column:auto;grid-row:auto;grid-template-columns:68px 1fr;align-items:center;text-align:left;justify-items:start;padding:16px;gap:16px}.single img{width:68px}.single h2{margin:4px 0}.opening p{margin:.65em 0}.single p:empty{display:none}.single>div{min-width:0;width:100%}.opening-action{grid-column:auto}}
+
+/* Universal story guide - readable, compact, and independent of occasion. */
+.story-guide { margin: 18px 0 16px; padding: 18px 20px; border: 1px solid #444d68; border-radius: 17px; background: linear-gradient(150deg,#1d2735 0%,#1b2032 75%); color: #eef0fa; }
+.story-guide-heading { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 15px; }
+.story-guide-spark { flex: 0 0 29px; width: 29px; height: 29px; border-radius: 50%; display: grid; place-items: center; background: #baff7620; color: #baff76; font-size: 19px; }
+.story-guide-heading h3 { margin: 0 0 5px; font-size: 17px; line-height: 1.3; color: #fff; }
+.story-guide-heading p { margin: 0; color: #bdc5d6; font-size: 13px; line-height: 1.6; }
+.story-guide-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; }
+.story-guide-item { display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #ffffff17; }
+.story-guide-number { font-size: 11px; font-weight: 800; letter-spacing: 0.02em; color: #baff76; padding-top: 3px; flex: 0 0 20px; }
+.story-guide-item strong { display: block; font-size: 14px; line-height: 1.4; color: #f7f8ff; margin-bottom: 4px; }
+.story-guide-item p { margin: 0; font-size: 13px; line-height: 1.6; color: #bbc3d5; }
+.story-guide-note { margin: 13px 0 0; border-radius: 10px; padding: 11px 12px; background: #baff760c; border: 1px solid #baff7628; color: #d7edc4; font-size: 12px; line-height: 1.55; }
+@media (max-width: 700px) { .story-guide { padding: 15px 16px; } .story-guide-list { grid-template-columns: 1fr; } .story-guide-item { padding: 11px 0; } }
