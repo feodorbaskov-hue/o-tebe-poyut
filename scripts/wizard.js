@@ -4,7 +4,7 @@ const chosen = document.querySelector('#selected-example');
 const summary = document.querySelector('#idea-summary');
 const status = document.querySelector('#copy-status');
 // Allow an original occasion or music genre without losing the choice in the summary.
-for (const name of ['occasion', 'genre']) {
+for (const name of ['occasion', 'mood', 'genre']) {
   const select = form.elements[name];
   const custom = document.getElementById(`${name}-custom`);
   function syncChoice() {
@@ -58,7 +58,7 @@ form.onsubmit = event => {
   if (!chosen.hidden) summary.append(chosen.cloneNode(true));
   summary.firstElementChild?.removeAttribute('id');
   for (const [id,label] of Object.entries({name:'Для кого',occasion:'Повод',story:'История',mood:'Настроение',genre:'Стиль',voice:'Вокал',from:'От кого'})) {
-    const value = (id === 'occasion' || id === 'genre')
+    const value = (id === 'occasion' || id === 'mood' || id === 'genre')
       ? choiceValue(id) : form.elements[id].value.trim();
     if (!value) continue;
     const line = document.createElement('p');
