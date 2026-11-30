@@ -1,0 +1,21 @@
+/* Approved visual reference: the exact artwork is the presentation layer; hotspots are real HTML controls. */
+.reference-home .fba-header{display:none!important}
+.reference-home #top{padding-top:0!important}
+.reference-home .reference-hero{position:relative!important;display:block!important;box-sizing:border-box!important;width:100%!important;max-width:864px!important;min-height:0!important;margin:0 auto!important;padding:0!important;border:0!important;overflow:visible!important;background:#151021!important}
+.reference-home .reference-hero-scene{position:relative;width:100%;isolation:isolate;line-height:0;}
+.reference-home .reference-hero-image{display:block;width:100%;height:auto;aspect-ratio:864 / 1361;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none;}
+.reference-home .reference-hero-scene :is(.reference-logo-hit,.reference-menu-trigger,.reference-listen-hit,.reference-order-hit){position:absolute;z-index:4;border:0;cursor:pointer;background:transparent;outline:0;-webkit-tap-highlight-color:transparent;text-decoration:none;box-shadow:none;padding:0;margin:0}
+.reference-home .reference-logo-hit{left:25%;top:1.6%;width:51%;height:11%;border-radius:20px}
+.reference-home .reference-menu-trigger{left:81.3%;top:3.2%;width:15.8%;height:9%;border-radius:23%}
+.reference-home .reference-listen-hit{left:35.8%;top:56.2%;width:47%;height:7.4%;border-radius:999px}
+.reference-home .reference-order-hit{left:3.7%;top:71.6%;width:71.1%;height:11.2%;border-radius:999px}
+.reference-home .reference-hero-scene :is(.reference-logo-hit,.reference-menu-trigger,.reference-listen-hit,.reference-order-hit):focus-visible{outline:3px solid white;outline-offset:3px;box-shadow:0 0 0 8px #c6ff6a44}
+.reference-home .reference-hero-scene :is(.reference-listen-hit,.reference-order-hit):active{background:#ffffff17;transform:scale(.986)}
+.reference-home .reference-listen-hit.is-playing{background:radial-gradient(ellipse at center,#c5ff6533,transparent 70%);box-shadow:0 0 22px 4px #baff7550}
+.reference-home .reference-menu{position:absolute;z-index:10;right:4%;top:12%;width:min(320px,74%);display:flex;flex-direction:column;gap:4px;padding:13px;border:1px solid #d5f98a88;border-radius:20px;box-shadow:0 14px 40px #000b,0 0 24px #aaf65b25;background:linear-gradient(145deg,#222139f5,#0b1021f8);backdrop-filter:blur(20px);line-height:1.4}
+.reference-home .reference-menu[hidden]{display:none!important}
+.reference-home .reference-menu a{display:block;padding:12px 15px;border-radius:11px;color:white;font-size:clamp(14px,2.4vw,18px);font-weight:680;line-height:1.4;text-decoration:none}
+.reference-home .reference-menu a:is(:hover,:focus-visible){background:#baff76;color:#152019;outline:0}
+.reference-home .reference-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media (min-width:865px){.reference-home .reference-hero{box-shadow:0 0 80px #04030b70}}
+@media (prefers-reduced-motion:reduce){.reference-home .reference-listen-hit,.reference-home .reference-order-hit{transition:none!important}}
