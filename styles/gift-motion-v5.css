@@ -1,0 +1,60 @@
+/* Gift v5: one persistent envelope scene, physically separate animated parts. */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #fff3ef; background: #17122c; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.gift-experience { max-width:790px; margin:auto; padding-bottom:max(36px,env(safe-area-inset-bottom)); }
+.art-stage { width:100%; display:grid; overflow:hidden; position:relative; isolation:isolate; }
+.motion-stage, .stage-opened { grid-area:1/1; position:relative; min-width:0; width:100%; }
+.motion-stage { z-index:1; aspect-ratio:780/1242; overflow:hidden; perspective:1100px; }
+.motion-stage > .gift-motion-base, .stage-opened > img { display:block; width:100%; height:auto; user-select:none; -webkit-user-drag:none; }
+.gift-motion-base { width:100%; height:100%!important; object-fit:fill; }
+.motion-card-viewport {position:absolute;inset:23% 10% 29% 10%;z-index:2;overflow:hidden;pointer-events:none;}
+.motion-card {position:absolute;top:17%;left:9.6%;width:82.9%;height:auto;transform:translate3d(0,58%,0);filter:drop-shadow(0 10px 15px #27132466);will-change:transform;}
+.motion-pocket {z-index:3;position:absolute;top:43.72%;left:11.79%;width:76.15%;height:auto;pointer-events:none;}
+.motion-flap {z-index:4;position:absolute;top:38.65%;left:11.92%;width:75.9%;height:auto;transform-origin:50% 0%;transform:rotateX(0deg);backface-visibility:hidden;filter:drop-shadow(0 5px 7px #3a1c1570);will-change:transform;pointer-events:none;}
+.motion-stage.is-opening .motion-flap {animation:real-flap-open .96s cubic-bezier(.15,.55,.28,1) both;}
+.motion-stage.is-opening .motion-card {animation:real-card-rise 1.32s cubic-bezier(.16,.76,.22,1) .38s both;}
+.motion-stage.is-opening .motion-pocket {animation:front-pocket-breathe 1.32s ease .42s both;}
+.motion-stage.is-opening .open-hotspot {pointer-events:none;}
+.motion-stage.is-complete {opacity:0;pointer-events:none;}
+@keyframes real-flap-open {
+  0%,8% {transform:perspective(900px) rotateX(0deg);filter:drop-shadow(0 5px 7px #3a1c1570);opacity:1;}
+  46% {transform:perspective(900px) rotateX(-96deg);filter:drop-shadow(0 12px 12px #3a1c1559);opacity:1;}
+  100% {transform:perspective(900px) rotateX(-178deg);filter:drop-shadow(0 3px 4px #3a1c1550);opacity:.02;}
+}
+@keyframes real-card-rise {
+  0%,13% {transform:translate3d(0,58%,0) rotate(-.45deg);}
+  62% {transform:translate3d(0,12%,0) rotate(.6deg);}
+  84% {transform:translate3d(0,-2.4%,0) rotate(-.15deg);}
+  100% {transform:translate3d(0,0,0) rotate(0);}
+}
+@keyframes front-pocket-breathe { 0%,100% {filter:drop-shadow(0 -3px 4px #3d251d35);} 45% {filter:drop-shadow(0 -8px 11px #3d251d70);} }
+.stage-opened {z-index:2;pointer-events:none;opacity:0;transform-origin:50% 57%;}
+.stage-opened[hidden] {display:none!important;}
+.stage-opened.is-revealing {animation:real-card-to-letter .68s cubic-bezier(.2,.7,.2,1) both;pointer-events:none;}
+.stage-opened.is-ready {opacity:1;pointer-events:auto;}
+@keyframes real-card-to-letter { 0% {opacity:0;transform:translate3d(0,3%,0) scale(.972);filter:blur(4px);} 55% {opacity:.72;filter:blur(1px);}100% {opacity:1;transform:none;filter:none;} }
+.brand-hotspot,.open-hotspot,.play-hotspot,.seek-hotspot,.download-hotspot {position:absolute;z-index:8;-webkit-tap-highlight-color:transparent;}
+.brand-hotspot {left:3%;top:.5%;width:43%;height:10%;border-radius:8px;}
+.open-hotspot {left:7.3%;top:77.3%;width:85.5%;height:9.1%;background:transparent;border:none;border-radius:999px;cursor:pointer;}
+.open-hotspot:focus-visible,.brand-hotspot:focus-visible,.play-hotspot:focus-visible,.seek-hotspot:focus-visible,.download-hotspot:focus-visible{outline:3px solid white;outline-offset:3px;}
+.play-hotspot {left:71.1%;top:69.1%;width:11.5%;height:6.4%;border:0;border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center;}
+.play-hotspot.is-playing {background:radial-gradient(circle,#d8ff7c 10%,#baff65 64%,#8de45bd9 100%);box-shadow:0 0 24px #d4ff8985;}
+#play-state {display:none;font-size:clamp(16px,5vw,36px);color:#263718;line-height:1;font-weight:800;}
+.play-hotspot.is-playing #play-state{display:block;}
+.seek-hotspot {left:26.3%;top:76.15%;width:46.4%;height:2.9%;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;}
+.seek-hotspot::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,#d9ff87 0%,#d9ff87 var(--progress,0%),#f9f1ea var(--progress,0%),#f9f1ea 100%);box-shadow:0 1px 5px #0005;}
+.seek-hotspot::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:999px;border:2px solid #fff;background:white;margin-top:-6px;box-shadow:0 1px 6px #0006;}
+.seek-hotspot::-moz-range-track{height:6px;border-radius:999px;background:#f9f1ea;}
+.seek-hotspot::-moz-range-progress{height:6px;border-radius:999px;background:#d9ff87;}
+.seek-hotspot::-moz-range-thumb{width:15px;height:15px;border-radius:999px;background:white;border:2px solid white;}
+.time-left,.time-right{position:absolute;z-index:5;top:76.55%;height:2.3%;display:flex;align-items:center;justify-content:center;min-width:6.8%;padding:0 2px;background:#664a40;border-radius:5px;color:#fff4ea;font-size:clamp(10px,1.8vw,15px);font-variant-numeric:tabular-nums;line-height:1;}
+.time-left{left:18.3%;}.time-right{left:75.1%;}
+.download-hotspot{left:16%;top:81.7%;width:68%;height:6.5%;border-radius:999px;}
+.gift-meta{margin:auto;padding:16px 20px 34px;background:#151327;text-align:center;}
+.gift-meta p{color:#b8b2c7;font-size:12px;max-width:510px;margin:0 auto 15px;}
+.gift-meta a{color:#ccff82;font-weight:750;text-decoration:none;font-size:14px;}
+.gift-meta a:hover{text-decoration:underline;}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;}
+@media (min-width:790px) {.art-stage {border-radius:0 0 22px 22px;box-shadow:0 30px 90px #05021488;}}
+@media (prefers-reduced-motion:reduce) { .motion-stage.is-opening .motion-flap,.motion-stage.is-opening .motion-card,.motion-stage.is-opening .motion-pocket,.stage-opened.is-revealing{animation:none!important;} }
