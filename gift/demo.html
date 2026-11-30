@@ -1,43 +1,46 @@
 <!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111422"><meta name="robots" content="noindex,nofollow">
-<title>Тебе подарили песню ♡ — О тебе поют</title>
-<meta name="description" content="Пример персонального музыкального подарка: конверт, открытка, фотография и песня.">
-<link rel="icon" type="image/png" href="../assets/images/favicon.png">
-<link rel="stylesheet" href="../styles/gift-demo.css"><link rel="stylesheet" href="../styles/gift-approved.css"><script defer src="../scripts/gift-demo.js"></script>
-</head><body>
-<div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
-<header class="gift-header"><a href="../" class="brand" aria-label="На главную О тебе поют"><img src="../assets/images/logo.webp" alt="О тебе поют" width="196" height="68"></a><span class="demo-tag">ПРИМЕР ПОДАРКА</span></header>
-<main class="gift-main">
-<section class="intro" id="gift-card">
- <span class="eyebrow">ВАМ ПРИГОТОВИЛИ МУЗЫКАЛЬНЫЙ ПОДАРОК</span>
- <h1 id="gift-title">Мама, это для тебя <span>♡</span></h1>
- <p class="intro-description" id="intro-description">Внутри - тёплые слова и песня, созданная специально для тебя.</p>
- <div class="envelope-scene" id="envelope-scene" aria-hidden="true">
-  <div class="envelope-halo"></div>
-  <div class="envelope-back"></div>
-  <div class="envelope-letter"><span class="letter-brand">О ТЕБЕ ПОЮТ ♡</span><img class="envelope-letter-photo" src="../assets/images/gift-mother-son.webp" alt=""><small>Мама, для тебя</small></div>
-  <div class="envelope-flap"></div>
-  <div class="envelope-pocket"></div>
-  <div class="envelope-seal">♡</div>
- </div>
- <button class="primary" id="open-gift" type="button">Открыть подарок <span aria-hidden="true">♡</span></button>
- <p class="microcopy">Нажми - и открой музыкальное послание</p>
-</section>
-<section class="revealed" id="revealed" hidden>
- <div class="revealed-shell">
-  <div class="revealed-letterhead"><span class="revealed-monogram">♡</span><span>О ТЕБЕ ПОЮТ · МУЗЫКАЛЬНАЯ ОТКРЫТКА</span></div>
-  <div class="revealed-heading"><span class="message-kicker">С ЛЮБОВЬЮ, ТВОЙ СЫН</span><h2>Мама, эта песня для тебя!</h2><p>Потому что самые дорогие моменты хочется сохранить навсегда.</p></div>
-  <div class="memory-frame"><div class="memory-photo" id="memory-photo"><div class="memory-placeholder" id="memory-placeholder" aria-label="Декоративная обложка подарка" hidden><span>♡</span><strong>Наши моменты -<br>навсегда</strong></div><img id="uploaded-photo" src="../assets/images/gift-mother-son.webp" alt="Сын и мама смеются, обнимая друг друга на закате"></div><div class="frame-caption">Каждая история заслуживает своей песни</div></div>
-  <div class="message"><h2>Помнишь, как мы танцевали на кухне?</h2><p>Пока остывал чай, ты улыбалась, а я думал: пусть это мгновение никогда не заканчивается. Спасибо за все наши воспоминания. Эта песня - для тебя.</p></div>
-  <div class="player"><div class="album-icon" aria-hidden="true"><span>♫</span></div><div class="player-details"><span class="player-eyebrow">ТВОЯ ПЕРСОНАЛЬНАЯ ПЕСНЯ</span><h3>Мама ярче солнца</h3><span class="artist">О тебе поют</span></div><button class="play" type="button" id="play-button" aria-label="Воспроизвести песню">▶</button><div class="timeline"><span id="current-time">0:00</span><input aria-label="Перемотка песни" id="seek" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div><audio id="song" preload="none" playsinline src="../assets/audio/mama.mp3"></audio></div>
-  <a class="download" href="../assets/audio/mama.mp3" download="O-tebe-poyut-Mama-yarche-solntsa-demo.mp3">↓ Скачать песню (демоверсия)</a>
-  <div class="revealed-signoff">С теплом, от всего сердца ♡</div>
- </div>
- <div class="photo-test"><p>А если добавить ваше фото?</p><label for="photo-input">Выбрать фотографию</label><input id="photo-input" type="file" accept="image/*"><small>Это только пример: фотография остаётся на вашем устройстве и пропадёт после обновления страницы.</small></div>
- <p class="sample-notice">Демонстрация дизайна. Персональные ссылки для настоящих заказов пока в разработке.</p>
- <a class="back" href="../#order">← Вернуться на сайт «О тебе поют»</a>
-</section>
-</main><footer class="gift-footer">Пример цифрового подарка от «О тебе поют». <a href="../privacy.html">Персональные данные</a></footer>
-</body></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17122c">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Пример персонального музыкального подарка от «О тебе поют»: открытка, фотография и песня.">
+  <title>Мама, эта песня для тебя! ♡ — О тебе поют</title>
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+  <link rel="preload" as="image" href="../assets/images/gift-exact-closed.webp">
+  <link rel="stylesheet" href="../styles/gift-reference.css">
+  <script defer src="../scripts/gift-reference.js"></script>
+</head>
+<body>
+  <main class="gift-experience" aria-label="Пример музыкальной открытки">
+    <h1 class="sr-only">Мама, эта песня для тебя!</h1>
+    <div class="art-stage" id="art-stage">
+      <section class="stage stage-closed is-current" id="stage-closed" aria-label="Закрытый подарочный конверт">
+        <img src="../assets/images/gift-exact-closed.webp" alt="Светлый подарочный конверт с золотой печатью в форме сердца и зелёной атласной лентой" width="780" height="1242" fetchpriority="high">
+        <a class="brand-hotspot" href="../" aria-label="Вернуться на сайт «О тебе поют»"></a>
+        <button class="open-hotspot" id="open-gift" type="button" aria-label="Открыть подарок">
+          <span class="sr-only">Открыть подарок</span>
+        </button>
+      </section>
+      <section class="stage stage-opening" id="stage-opening" hidden aria-hidden="true">
+        <img src="../assets/images/gift-exact-opening.webp" alt="Конверт раскрывается, из него появляется открытка с фотографией сына и мамы" width="780" height="1241">
+      </section>
+      <section class="stage stage-opened" id="stage-opened" hidden aria-label="Открытая музыкальная открытка">
+        <img src="../assets/images/gift-exact-opened.webp" alt="Объёмная открытка со снимком сына и мамы, поздравлением и музыкальным плеером" width="780" height="1274">
+        <button class="play-hotspot" id="play-button" type="button" aria-label="Воспроизвести песню" aria-pressed="false"><span id="play-state" aria-hidden="true"></span></button>
+        <output class="time-left" id="current-time" aria-hidden="true">0:00</output>
+        <input class="seek-hotspot" id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Перемотка песни">
+        <output class="time-right" id="duration" aria-hidden="true">0:00</output>
+        <a class="download-hotspot" href="../assets/audio/mama.mp3" download="O-tebe-poyut-Mama-yarche-solntsa-demo.mp3" aria-label="Скачать песню «Мама ярче солнца», демоверсия"><span class="sr-only">Скачать песню (демоверсия)</span></a>
+        <audio id="song" preload="none" playsinline src="../assets/audio/mama.mp3"></audio>
+      </section>
+    </div>
+    <p id="playback-status" class="sr-only" role="status" aria-live="polite"></p>
+    <div class="gift-meta">
+      <p>Это пример оформления. Персональные ссылки для реальных заказов пока в разработке.</p>
+      <a href="../#order">← Вернуться на сайт «О тебе поют»</a>
+    </div>
+  </main>
+</body>
+</html>
