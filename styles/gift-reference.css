@@ -37,34 +37,40 @@ button, input { font:inherit; }
 .gift-meta a:hover { text-decoration:underline; }
 .sr-only { position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important; }
 
-/* Continuous reveal: closed envelope -> letter rises -> full greeting card.
-   All three art layers occupy the exact same responsive grid cell. */
-.stage-opening.entering { animation:gift-envelope-unfold 1.32s cubic-bezier(.24,.68,.22,1) both; }
-.stage-opened.entering { animation:gift-soft-reveal .72s cubic-bezier(.25,.68,.2,1) both; }
-.art-stage.is-unsealing .stage-closed { animation:gift-seal-break .9s ease-out both; }
-.art-stage::before { content:""; position:absolute; z-index:6; pointer-events:none; left:45%; top:66%; width:12%; aspect-ratio:1; border-radius:50%; opacity:0; background:radial-gradient(circle,#fff8d8 0%,#ffe4a3ab 20%,transparent 70%); filter:blur(7px); transform:scale(.3); }
-.art-stage.is-unsealing::before { animation:gift-seal-glimmer .68s ease-out both; }
-@keyframes gift-seal-break {
-  0%,12% {opacity:1;filter:brightness(1)}
-  62% {opacity:.78;filter:brightness(1.09)}
-  100% {opacity:.08;filter:brightness(1.08)}
+/* Real object motion: envelope scene + flap + rising photocard + foreground pocket.
+   The artwork stays aligned at the original 780x1242 coordinates. */
+.stage-opening { position:relative; z-index:2; pointer-events:none; }
+.envelope-motion { position:relative; width:100%; height:100%; aspect-ratio:780/1242; perspective:1000px; overflow:hidden; }
+.envelope-scene,.envelope-letter,.envelope-pocket { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:fill; }
+.envelope-scene { z-index:0; }
+.envelope-letter {
+ z-index:2; transform:translate3d(0,18%,0) scale(.985); transform-origin:50% 55%;
+ clip-path:polygon(18% 32%,82% 32%,82% 72%,18% 72%);
+ filter:drop-shadow(0 16px 16px #27152588);
+ animation:envelope-letter-rise 1.48s cubic-bezier(.23,.72,.2,1) .2s both;
 }
-@keyframes gift-envelope-unfold {
-  0% { opacity:0; transform:translateY(77px) scale(.975); clip-path:inset(44% 0 0 0); filter:blur(2px) brightness(.93); }
-  13% { opacity:.58; transform:translateY(64px) scale(.976); clip-path:inset(40% 0 0 0); filter:blur(1px) brightness(.96); }
-  31% { opacity:1; transform:translateY(43px) scale(.98); clip-path:inset(33% 0 0 0); filter:blur(0) brightness(1); }
-  65% { opacity:1; transform:translateY(14px) scale(.992); clip-path:inset(12% 0 0 0); }
-  100% { opacity:1; transform:translateY(0) scale(1); clip-path:inset(0 0 0 0); filter:none; }
+.envelope-pocket {
+ z-index:3; clip-path:polygon(12% 54%,50% 68%,88% 54%,88% 78%,12% 78%);
+ filter:drop-shadow(0 -9px 11px #51342444);
 }
-@keyframes gift-soft-reveal {
-  0% {opacity:0; transform:translateY(38px) scale(.972);filter:blur(5px) brightness(1.06);}
-  45% {opacity:.68;transform:translateY(12px) scale(.992);filter:blur(1px) brightness(1.02);}
-  100% {opacity:1;transform:translateY(0) scale(1);filter:none;}
+.envelope-flap {
+ z-index:4; position:absolute; top:44.2%; left:18%; width:64%; height:12.5%;
+ clip-path:polygon(0 100%,50% 0,100% 100%);
+ background:linear-gradient(145deg,#f5e7d0 0%,#d7b48d 38%,#faecd6 69%,#b98e65 100%);
+ box-shadow:0 0 15px #f9db9c66; transform-origin:50% 100%;
+ backface-visibility:visible; animation:envelope-flap-open .8s cubic-bezier(.22,.8,.27,1) both;
 }
-@keyframes gift-seal-glimmer {
-  0% {opacity:0;transform:scale(.3)}
-  38% {opacity:.9;transform:scale(1.7)}
-  100% {opacity:0;transform:scale(2.6)}
+.envelope-seal {
+ z-index:5; position:absolute; left:45.5%; top:65.4%; width:9%; aspect-ratio:1;
+ border-radius:46%; background:radial-gradient(circle at 35% 27%,#ffdd96,#a86b2c 67%,#633817);
+ box-shadow:0 0 0 3px #ffe6ad88,0 7px 15px #1d0e1555; opacity:0;
+ animation:envelope-seal-away .5s ease both;
 }
+@keyframes envelope-flap-open {0%{transform:rotateX(0deg) translateY(0)}55%{transform:rotateX(110deg) translateY(-4%)}100%{transform:rotateX(178deg) translateY(-6%);opacity:.26}}
+@keyframes envelope-letter-rise {0%,10%{transform:translate3d(0,18%,0) scale(.985)}44%{transform:translate3d(0,11%,0) scale(.992)}100%{transform:translate3d(0,-1.5%,0) scale(1)}}
+@keyframes envelope-seal-away {0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(.5) rotate(-12deg)}}
+.stage-opened.entering {animation:gift-card-morph .65s cubic-bezier(.2,.7,.22,1) both;}
+@keyframes gift-card-morph {0%{opacity:0;transform:translateY(3%) scale(.985);filter:blur(5px)}100%{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce) {.envelope-flap,.envelope-letter,.envelope-seal{animation:none!important}}
 @media (min-width:790px) { .art-stage { border-radius:0 0 22px 22px; box-shadow:0 30px 90px #05021488; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
