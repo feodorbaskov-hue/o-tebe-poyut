@@ -25,4 +25,5 @@ await Promise.all(
   ),
 );
 await writeFile(new URL('index.html', dist), html);
+await Promise.all(['privacy.html','terms.html','contacts.html'].map(async name => writeFile(new URL(name, dist), await readFile(new URL(name, root)))));
 console.log(fileURLToPath(new URL('index.html', dist)));

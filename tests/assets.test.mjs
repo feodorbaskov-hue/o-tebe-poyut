@@ -28,7 +28,7 @@ test('звуковые ресурсы идентичны вложению и п�
 
 test('сборка содержит все разделы, цену и рабочие локальные ссылки', async () => {
   const html = await read('dist/index.html', 'utf8');
-  assert.equal([...html.matchAll(/<section\b/g)].length, 10);
+  assert.equal([...html.matchAll(/<section\b/g)].length, 8);
   assert.equal([...html.matchAll(/class="example-card"/g)].length, 6);
   assert.match(html, /299 ₽/);
   assert.doesNotMatch(html, /<!-- component:|data:audio/);
@@ -36,6 +36,6 @@ test('сборка содержит все разделы, цену и рабо�
   assert.equal(ids.length, new Set(ids).size);
   for (const [, path] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (path.startsWith('#')) assert.ok(ids.includes(path.slice(1)), path);
-    else await read('dist/' + path);
+    else if (!/^(?:https?:|mailto:|tel:)/.test(path)) await read('dist/' + path);
   }
 });
