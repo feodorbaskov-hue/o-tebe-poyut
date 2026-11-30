@@ -9,8 +9,8 @@
   <title>Мама, эта песня для тебя! ♡ — О тебе поют</title>
   <link rel="icon" type="image/png" href="../assets/images/favicon.png">
   <link rel="preload" as="image" href="../assets/images/gift-exact-closed.webp">
-  <link rel="stylesheet" href="../styles/gift-reference.css?v=gift-motion-2">
-  <script defer src="../scripts/gift-reference.js?v=gift-motion-2"></script>
+  <link rel="stylesheet" href="../styles/gift-reference.css?v=gift-physical-3">
+  <script defer src="../scripts/gift-reference.js?v=gift-physical-3"></script>
 </head>
 <body>
   <main class="gift-experience" aria-label="Пример музыкальной открытки">
@@ -24,7 +24,13 @@
         </button>
       </section>
       <section class="stage stage-opening" id="stage-opening" hidden aria-hidden="true">
-        <img src="../assets/images/gift-exact-opening.webp" alt="Конверт раскрывается, из него появляется открытка с фотографией сына и мамы" width="780" height="1241">
+        <div class="envelope-motion" aria-hidden="true">
+          <img class="envelope-scene" src="../assets/images/gift-exact-closed.webp" alt="" width="780" height="1242">
+          <div class="envelope-flap"></div>
+          <img class="envelope-letter" src="../assets/images/gift-exact-opening.webp" alt="" width="780" height="1241">
+          <img class="envelope-pocket" src="../assets/images/gift-exact-closed.webp" alt="" width="780" height="1242">
+          <span class="envelope-seal"></span>
+        </div>
       </section>
       <section class="stage stage-opened" id="stage-opened" hidden aria-label="Открытая музыкальная открытка">
         <img src="../assets/images/gift-exact-opened.webp" alt="Объёмная открытка со снимком сына и мамы, поздравлением и музыкальным плеером" width="780" height="1274">
