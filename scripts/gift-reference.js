@@ -15,27 +15,54 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let isOpening = false;
 
-  function show(next) {
-    closed.hidden = next !== closed;
-    opening.hidden = next !== opening;
-    opened.hidden = next !== opened;
-    if (next === opened) {
-      next.removeAttribute('aria-hidden');
-      playButton.focus({preventScroll:true});
-    }
+
+  const stage = document.getElementById('art-stage');
+  let phase = 'closed';
+  function finishTransition() {
+    if (phase !== 'opening') return;
+    phase = 'revealing';
+    opened.hidden = false;
+    opened.classList.add('entering');
+    opened.removeAttribute('aria-hidden');
+    // Keep the emerging photocard in view until the cream-colored card covers it.
+    opened.addEventListener('animationend', (event) => {
+      if (event.target !== opened) return;
+      closed.hidden = true;
+      opening.hidden = true;
+      opening.classList.remove('entering');
+      opened.classList.remove('entering');
+      phase = 'opened';
+    }, {once:true});
+    // Focus only after the visual reveal, so VoiceOver doesn't jump mid-transition.
+    playButton.focus({preventScroll:true});
   }
   openButton.addEventListener('click', () => {
     if (isOpening) return;
     isOpening = true;
     openButton.disabled = true;
-    if (reduced) { show(opened); return; }
-    show(opening);
+    if (reduced) {
+      phase = 'opened';
+      closed.hidden = true;
+      opening.hidden = true;
+      opened.hidden = false;
+      opened.removeAttribute('aria-hidden');
+      playButton.focus({preventScroll:true});
+      return;
+    }
+    phase = 'opening';
+    stage.classList.add('is-unsealing');
+    opening.hidden = false;
+    opening.classList.remove('entering');
+    // Force a style flush so mobile Safari reliably starts the first frame.
+    void opening.offsetWidth;
     opening.classList.add('entering');
-    window.setTimeout(() => {
-      opening.classList.remove('entering');
-      show(opened);
-      opened.classList.add('entering');
-    }, 850);
+    opening.addEventListener('animationend', event => {
+      if (event.target === opening) {
+        stage.classList.remove('is-unsealing');
+        finishTransition();
+      }
+    }, {once:true});
+    song.load();
   });
 
   function renderPlay() {

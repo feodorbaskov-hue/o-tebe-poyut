@@ -4,8 +4,8 @@ html { min-width: 290px; background:#17122c; }
 body { margin:0; background:radial-gradient(ellipse at 50% 35%,#392047 0%,#151329 72%); color:#f9f2ff; font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
 button, input { font:inherit; }
 .gift-experience { max-width:790px; margin:0 auto; padding:0 0 max(36px,env(safe-area-inset-bottom)); }
-.art-stage { position:relative; width:100%; overflow:hidden; isolation:isolate; }
-.stage { position:relative; width:100%; transform-origin:50% 52%; }
+.art-stage { position:relative; display:grid; width:100%; overflow:hidden; isolation:isolate; }
+.stage { position:relative; width:100%; grid-area:1/1; transform-origin:50% 62%; will-change:opacity,transform; }
 .stage img { display:block; width:100%; height:auto; user-select:none; -webkit-user-drag:none; }
 .stage[hidden] { display:none !important; }
 .stage-closed { z-index:1; }
@@ -36,9 +36,35 @@ button, input { font:inherit; }
 .gift-meta a { color:#ccff82; font-weight:750; text-decoration:none; font-size:14px; }
 .gift-meta a:hover { text-decoration:underline; }
 .sr-only { position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important; }
-.stage-opening.entering { animation:gift-reveal .68s cubic-bezier(.15,.55,.2,1) both; }
-.stage-opened.entering { animation:gift-card-rise .74s cubic-bezier(.18,.75,.22,1) both; }
-@keyframes gift-reveal { from { opacity:0; transform:translateY(12px) scale(.96); filter:brightness(.92); } to {opacity:1;transform:none;filter:none;} }
-@keyframes gift-card-rise { from { opacity:0;transform:translateY(38px) scale(.94);filter:blur(3px); } to {opacity:1;transform:none;filter:none;} }
+
+/* Continuous reveal: closed envelope -> letter rises -> full greeting card.
+   All three art layers occupy the exact same responsive grid cell. */
+.stage-opening.entering { animation:gift-envelope-unfold 1.32s cubic-bezier(.24,.68,.22,1) both; }
+.stage-opened.entering { animation:gift-soft-reveal .72s cubic-bezier(.25,.68,.2,1) both; }
+.art-stage.is-unsealing .stage-closed { animation:gift-seal-break .9s ease-out both; }
+.art-stage::before { content:""; position:absolute; z-index:6; pointer-events:none; left:45%; top:66%; width:12%; aspect-ratio:1; border-radius:50%; opacity:0; background:radial-gradient(circle,#fff8d8 0%,#ffe4a3ab 20%,transparent 70%); filter:blur(7px); transform:scale(.3); }
+.art-stage.is-unsealing::before { animation:gift-seal-glimmer .68s ease-out both; }
+@keyframes gift-seal-break {
+  0%,12% {opacity:1;filter:brightness(1)}
+  62% {opacity:.78;filter:brightness(1.09)}
+  100% {opacity:.08;filter:brightness(1.08)}
+}
+@keyframes gift-envelope-unfold {
+  0% { opacity:0; transform:translateY(77px) scale(.975); clip-path:inset(44% 0 0 0); filter:blur(2px) brightness(.93); }
+  13% { opacity:.58; transform:translateY(64px) scale(.976); clip-path:inset(40% 0 0 0); filter:blur(1px) brightness(.96); }
+  31% { opacity:1; transform:translateY(43px) scale(.98); clip-path:inset(33% 0 0 0); filter:blur(0) brightness(1); }
+  65% { opacity:1; transform:translateY(14px) scale(.992); clip-path:inset(12% 0 0 0); }
+  100% { opacity:1; transform:translateY(0) scale(1); clip-path:inset(0 0 0 0); filter:none; }
+}
+@keyframes gift-soft-reveal {
+  0% {opacity:0; transform:translateY(38px) scale(.972);filter:blur(5px) brightness(1.06);}
+  45% {opacity:.68;transform:translateY(12px) scale(.992);filter:blur(1px) brightness(1.02);}
+  100% {opacity:1;transform:translateY(0) scale(1);filter:none;}
+}
+@keyframes gift-seal-glimmer {
+  0% {opacity:0;transform:scale(.3)}
+  38% {opacity:.9;transform:scale(1.7)}
+  100% {opacity:0;transform:scale(2.6)}
+}
 @media (min-width:790px) { .art-stage { border-radius:0 0 22px 22px; box-shadow:0 30px 90px #05021488; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }

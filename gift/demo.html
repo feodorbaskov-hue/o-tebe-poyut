@@ -9,8 +9,8 @@
   <title>Мама, эта песня для тебя! ♡ — О тебе поют</title>
   <link rel="icon" type="image/png" href="../assets/images/favicon.png">
   <link rel="preload" as="image" href="../assets/images/gift-exact-closed.webp">
-  <link rel="stylesheet" href="../styles/gift-reference.css">
-  <script defer src="../scripts/gift-reference.js"></script>
+  <link rel="stylesheet" href="../styles/gift-reference.css?v=gift-motion-2">
+  <script defer src="../scripts/gift-reference.js?v=gift-motion-2"></script>
 </head>
 <body>
   <main class="gift-experience" aria-label="Пример музыкальной открытки">
@@ -33,7 +33,7 @@
         <input class="seek-hotspot" id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Перемотка песни">
         <output class="time-right" id="duration" aria-hidden="true">0:00</output>
         <a class="download-hotspot" href="../assets/audio/mama.mp3" download="O-tebe-poyut-Mama-yarche-solntsa-demo.mp3" aria-label="Скачать песню «Мама ярче солнца», демоверсия"><span class="sr-only">Скачать песню (демоверсия)</span></a>
-        <audio id="song" preload="none" playsinline src="../assets/audio/mama.mp3"></audio>
+        <audio id="song" preload="metadata" playsinline src="../assets/audio/mama.mp3"></audio>
       </section>
     </div>
     <p id="playback-status" class="sr-only" role="status" aria-live="polite"></p>
