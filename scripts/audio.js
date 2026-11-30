@@ -38,3 +38,30 @@
     true,
   );
 }
+
+// Persistent animated heart in the header; the greeting only plays after a tap.
+{
+  const button = document.getElementById('voice-heart');
+  const greeting = document.getElementById('voice-greeting');
+  const indicator = button?.querySelector('.fba-heart-symbol');
+  const status = document.getElementById('voice-heart-status');
+  if (button && greeting && indicator) {
+    const update = () => {
+      const playing = !greeting.paused && !greeting.ended;
+      button.classList.toggle('is-playing', playing);
+      button.setAttribute('aria-pressed', String(playing));
+      button.setAttribute('aria-label', playing ? 'Остановить приветствие Феодора' : 'Послушать приветствие Феодора');
+      indicator.textContent = playing ? 'Ⅱ' : '▶';
+    };
+    button.addEventListener('click', async () => {
+      if (!greeting.paused) { greeting.pause(); return; }
+      if (greeting.ended) greeting.currentTime = 0;
+      if (!greeting.hasAttribute('src')) greeting.src = greeting.dataset.src;
+      try { await greeting.play(); status.textContent = ''; }
+      catch { status.textContent = 'Не удалось воспроизвести приветствие. Попробуйте ещё раз.'; }
+      update();
+    });
+    for (const event of ['play','pause','ended','error']) greeting.addEventListener(event, update);
+    update();
+  }
+}

@@ -2846,3 +2846,25 @@ body{padding-bottom:0}
 .story-guide-item p { margin: 0; font-size: 13px; line-height: 1.6; color: #bbc3d5; }
 .story-guide-note { margin: 13px 0 0; border-radius: 10px; padding: 11px 12px; background: #baff760c; border: 1px solid #baff7628; color: #d7edc4; font-size: 12px; line-height: 1.55; }
 @media (max-width: 700px) { .story-guide { padding: 15px 16px; } .story-guide-list { grid-template-columns: 1fr; } .story-guide-item { padding: 11px 0; } }
+
+/* Heart-shaped greeting control precisely over the heart of the original logo. */
+.fba-brand { position: relative; width: 300px; max-width: calc(100% - 104px); margin-inline: auto; flex: none; }
+.fba-brand .fba-logo { display:block; width:100%; max-width:none; margin:0; }
+.fba-heart-play {
+  position:absolute; left:53.4%; top:34.5%; transform:translate(-50%,-50%);
+  z-index:3; display:grid;place-items:center; width:45px;height:45px;
+  border:0;border-radius:50%;background:rgba(9,11,22,.20);
+  color:#c9ff6e; cursor:pointer; padding:0;
+  -webkit-tap-highlight-color:transparent;
+}
+.fba-heart-play::before { content:''; position:absolute;inset:2px;border-radius:50%;border:2px solid rgba(185,255,109,.62);animation:fba-heart-beat 1.65s ease-in-out infinite;pointer-events:none; }
+.fba-heart-symbol { position:relative; font-size:14px;line-height:1;text-shadow:0 0 8px #000,0 0 12px #baff76; transform:translateX(1px); }
+.fba-heart-play.is-playing .fba-heart-symbol { transform:none; }
+.fba-heart-play:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+@keyframes fba-heart-beat { 0%,100% {transform:scale(.75);opacity:.5;} 18% {transform:scale(1.13);opacity:1;} 32%{transform:scale(.89);opacity:.8;} 45%{transform:scale(1.06);opacity:1;} 70%{transform:scale(.8);opacity:.6;} }
+.sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+.custom-choice { margin-top:10px; }
+.custom-choice[hidden] { display:none !important; }
+@media (max-width:1100px) { .fba-brand {width:230px;} .fba-heart-play {width:40px;height:40px;} }
+@media (max-width:420px) { .fba-brand {width:210px;} .fba-heart-play {width:38px;height:38px;} }
+@media (prefers-reduced-motion: reduce) { .fba-heart-play::before {animation:none;opacity:.8;transform:scale(1);} }
