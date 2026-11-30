@@ -5,7 +5,7 @@
 <title>Тебе подарили песню ♡ — О тебе поют</title>
 <meta name="description" content="Пример персонального музыкального подарка: конверт, открытка, фотография и песня.">
 <link rel="icon" type="image/png" href="../assets/images/favicon.png">
-<link rel="stylesheet" href="../styles/gift-demo.css"><script defer src="../scripts/gift-demo.js"></script>
+<link rel="stylesheet" href="../styles/gift-demo.css"><link rel="stylesheet" href="../styles/gift-approved.css"><script defer src="../scripts/gift-demo.js"></script>
 </head><body>
 <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
 <header class="gift-header"><a href="../" class="brand" aria-label="На главную О тебе поют"><img src="../assets/images/logo.webp" alt="О тебе поют" width="196" height="68"></a><span class="demo-tag">ПРИМЕР ПОДАРКА</span></header>
@@ -17,7 +17,7 @@
  <div class="envelope-scene" id="envelope-scene" aria-hidden="true">
   <div class="envelope-halo"></div>
   <div class="envelope-back"></div>
-  <div class="envelope-letter"><span class="letter-brand">О ТЕБЕ ПОЮТ ♡</span><strong>Музыка<br>от сердца</strong><small>Открой и послушай</small></div>
+  <div class="envelope-letter"><span class="letter-brand">О ТЕБЕ ПОЮТ ♡</span><img class="envelope-letter-photo" src="../assets/images/gift-mother-son.webp" alt=""><small>Мама, для тебя</small></div>
   <div class="envelope-flap"></div>
   <div class="envelope-pocket"></div>
   <div class="envelope-seal">♡</div>
@@ -29,7 +29,7 @@
  <div class="revealed-shell">
   <div class="revealed-letterhead"><span class="revealed-monogram">♡</span><span>О ТЕБЕ ПОЮТ · МУЗЫКАЛЬНАЯ ОТКРЫТКА</span></div>
   <div class="revealed-heading"><span class="message-kicker">С ЛЮБОВЬЮ, ТВОЙ СЫН</span><h2>Мама, эта песня для тебя!</h2><p>Потому что самые дорогие моменты хочется сохранить навсегда.</p></div>
-  <div class="memory-frame"><div class="memory-photo" id="memory-photo"><div class="memory-placeholder" id="memory-placeholder" aria-label="Декоративная обложка подарка"><span>♡</span><strong>Наши моменты -<br>навсегда</strong></div><img id="uploaded-photo" alt="Выбранная фотография" hidden></div><div class="frame-caption">Каждая история заслуживает своей песни</div></div>
+  <div class="memory-frame"><div class="memory-photo" id="memory-photo"><div class="memory-placeholder" id="memory-placeholder" aria-label="Декоративная обложка подарка" hidden><span>♡</span><strong>Наши моменты -<br>навсегда</strong></div><img id="uploaded-photo" src="../assets/images/gift-mother-son.webp" alt="Сын и мама смеются, обнимая друг друга на закате"></div><div class="frame-caption">Каждая история заслуживает своей песни</div></div>
   <div class="message"><h2>Помнишь, как мы танцевали на кухне?</h2><p>Пока остывал чай, ты улыбалась, а я думал: пусть это мгновение никогда не заканчивается. Спасибо за все наши воспоминания. Эта песня - для тебя.</p></div>
   <div class="player"><div class="album-icon" aria-hidden="true"><span>♫</span></div><div class="player-details"><span class="player-eyebrow">ТВОЯ ПЕРСОНАЛЬНАЯ ПЕСНЯ</span><h3>Мама ярче солнца</h3><span class="artist">О тебе поют</span></div><button class="play" type="button" id="play-button" aria-label="Воспроизвести песню">▶</button><div class="timeline"><span id="current-time">0:00</span><input aria-label="Перемотка песни" id="seek" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div><audio id="song" preload="none" playsinline src="../assets/audio/mama.mp3"></audio></div>
   <a class="download" href="../assets/audio/mama.mp3" download="O-tebe-poyut-Mama-yarche-solntsa-demo.mp3">↓ Скачать песню (демоверсия)</a>
