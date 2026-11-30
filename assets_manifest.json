@@ -1,0 +1,65 @@
+[
+  {
+    "name": "vinyl.webp",
+    "mime": "image/webp",
+    "bytes": 217634,
+    "sha256": "a0c98d6c7700c879f5caf7fa722652be2374ef07f282d8836f5bee31659ef80e",
+    "relative_path": "assets/images/vinyl.webp"
+  },
+  {
+    "name": "logo.png",
+    "mime": "image/png",
+    "bytes": 1439744,
+    "sha256": "dd8182f0713ec77c41af206825d91133d854f7c7bcb11cb1c04c293621e46abd",
+    "relative_path": "assets/images/logo.png"
+  },
+  {
+    "name": "birthday.mp3",
+    "mime": "audio/mpeg",
+    "bytes": 3296108,
+    "sha256": "65f94251f78c298fcf362a8ad9f7363d7d83d5428bb602979b66b04fe39d9b4a",
+    "relative_path": "assets/audio/birthday.mp3"
+  },
+  {
+    "name": "mister_chel.mp3",
+    "mime": "audio/mpeg",
+    "bytes": 1805492,
+    "sha256": "998e42ef95697d60e2227d082bce2bd0d8db526aac1eadf756e216aec47187b0",
+    "relative_path": "assets/audio/mister_chel.mp3"
+  },
+  {
+    "name": "proposal.mp3",
+    "mime": "audio/mpeg",
+    "bytes": 2847236,
+    "sha256": "e489d6a0edbbc4f47c3492d192e7da7e943ef92180d77bcc607b58f31fa7785d",
+    "relative_path": "assets/audio/proposal.mp3"
+  },
+  {
+    "name": "mama.mp3",
+    "mime": "audio/mpeg",
+    "bytes": 9351335,
+    "sha256": "22e5256ff2ae79a86688421a099dbddddefb6f875038ae40ee3ee2f43c94316a",
+    "relative_path": "assets/audio/mama.mp3"
+  },
+  {
+    "name": "papa.mp3",
+    "mime": "audio/mpeg",
+    "bytes": 6180965,
+    "sha256": "1e31a28500ca1d0adbea18a974bf854488c7452df5081e6c44ba0bbbe77b60c2",
+    "relative_path": "assets/audio/papa.mp3"
+  },
+  {
+    "name": "love.mp3",
+    "mime": "audio/mpeg",
+    "bytes": 3894293,
+    "sha256": "4994141881c64f669f26595154ad1a32e95ec8f547f9fa2def8f276b8064a53b",
+    "relative_path": "assets/audio/love.mp3"
+  },
+  {
+    "name": "greeting_feodor.mp3",
+    "mime": "audio/mpeg",
+    "bytes": 190124,
+    "sha256": "cbc7ea10140487382556c2880c74a1c14ee243a458d8cbecada10d478e8124b3",
+    "relative_path": "assets/audio/greeting_feodor.mp3"
+  }
+]
