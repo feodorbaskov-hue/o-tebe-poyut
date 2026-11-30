@@ -17,51 +17,38 @@
 
 
   const stage = document.getElementById('art-stage');
+  const letter = opening.querySelector('.envelope-letter');
   let phase = 'closed';
-  function finishTransition() {
-    if (phase !== 'opening') return;
-    phase = 'revealing';
+  function showFinal() {
+    if (phase === 'opened') return;
+    phase = 'opened';
+    closed.hidden = true;
+    opening.hidden = true;
     opened.hidden = false;
-    opened.classList.add('entering');
     opened.removeAttribute('aria-hidden');
-    // Keep the emerging photocard in view until the cream-colored card covers it.
-    opened.addEventListener('animationend', (event) => {
-      if (event.target !== opened) return;
-      closed.hidden = true;
-      opening.hidden = true;
-      opening.classList.remove('entering');
-      opened.classList.remove('entering');
-      phase = 'opened';
-    }, {once:true});
-    // Focus only after the visual reveal, so VoiceOver doesn't jump mid-transition.
+    stage.classList.remove('is-unsealing');
     playButton.focus({preventScroll:true});
   }
   openButton.addEventListener('click', () => {
     if (isOpening) return;
     isOpening = true;
     openButton.disabled = true;
-    if (reduced) {
-      phase = 'opened';
-      closed.hidden = true;
-      opening.hidden = true;
+    if (reduced) { showFinal(); return; }
+    phase = 'opening';
+    opening.hidden = false;
+    // Start the real letter/flap animations in a single aligned envelope scene.
+    void letter.offsetWidth;
+    const onRise = (event) => {
+      if (event.target !== letter || event.animationName !== 'envelope-letter-rise') return;
+      letter.removeEventListener('animationend',onRise);
+      phase = 'revealing';
       opened.hidden = false;
       opened.removeAttribute('aria-hidden');
-      playButton.focus({preventScroll:true});
-      return;
-    }
-    phase = 'opening';
-    stage.classList.add('is-unsealing');
-    opening.hidden = false;
-    opening.classList.remove('entering');
-    // Force a style flush so mobile Safari reliably starts the first frame.
-    void opening.offsetWidth;
-    opening.classList.add('entering');
-    opening.addEventListener('animationend', event => {
-      if (event.target === opening) {
-        stage.classList.remove('is-unsealing');
-        finishTransition();
-      }
-    }, {once:true});
+      opened.classList.add('entering');
+      const complete = (e) => {if(e.target!==opened)return;opened.removeEventListener('animationend',complete);opened.classList.remove('entering');showFinal();};
+      opened.addEventListener('animationend',complete);
+    };
+    letter.addEventListener('animationend',onRise);
     song.load();
   });
 
