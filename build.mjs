@@ -17,7 +17,7 @@ const html = template.replace(/<!-- component:[a-z-]+ -->/g, () =>
 
 await mkdir(dist, { recursive: true });
 await Promise.all(
-  ['assets', 'scripts', 'styles'].map((directory) =>
+  ['assets', 'scripts', 'styles', 'gift'].map((directory) =>
     cp(new URL(directory, root), new URL(directory, dist), {
       recursive: true,
       filter: (source) => !source.endsWith('/logo.png'),
